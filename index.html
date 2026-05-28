@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Result Summary Component</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --radius: 23px;
+        --scorecontent-size: 8.5rem;
+        /* --second-test-border: 1px solid black; */
+        /* --third-test-border: 1px solid black; */
+        --performance-radius: 10px;
+        --performance-height: 2.5rem;
+        --performance-height-media: 3rem;
+      }
+
+      body {
+        background-color: hsl(221, 100%, 96%);
+        font-family: "Hanken Grotesk", sans-serif;
+      }
+
+      .flex-container {
+        /* border: 1px solid black; */
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .main-container {
+        height: 23rem;
+        width: 33rem;
+        background-color: white;
+        border-radius: var(--radius);
+        display: flex;
+        flex-flow: row wrap;
+      }
+
+      .left-container,
+      .right-container {
+        height: 100%;
+        width: 50%;
+        border-radius: var(--radius);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .left-container {
+        background-image: linear-gradient(
+          to bottom,
+          hsl(252, 100%, 67%),
+          hsl(241, 81%, 54%)
+        );
+      }
+
+      .leftcontent-container,
+      .rightcontent-container {
+        border: var(--second-test-border);
+        width: 80%;
+        height: 85%;
+      }
+
+      .leftcontent-container {
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: space-between;
+      }
+
+      .result-title {
+        border: var(--second-test-border);
+        /* background-color: red; */
+        flex: 10%;
+        text-align: center;
+        color: hsl(241, 100%, 89%);
+        font-weight: 500;
+        font-size: 15px;
+      }
+
+      .score-container {
+        border: var(--second-test-border);
+        /* background-color: blue; */
+        flex: 50%;
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .scorecontent-container {
+        border: var(--second-test-border);
+        width: var(--scorecontent-size);
+        height: var(--scorecontent-size);
+        border-radius: 50%;
+        background-image: linear-gradient(
+          to bottom,
+          hsla(256, 72%, 46%, 1),
+          hsla(241, 81%, 54%, 0.25),
+          hsla(241, 72%, 46%, 0.04)
+        );
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .score {
+        /* border: 1px solid black; */
+        width: 100%;
+        flex: 60%;
+        display: flex;
+        justify-content: center;
+        padding-top: 1.7rem;
+      }
+
+      .total {
+        /* border: 1px solid black; */
+        width: 100%;
+        flex: 40%;
+        display: flex;
+        justify-content: center;
+      }
+
+      .score p {
+        color: hsl(0, 0%, 100%);
+        font-size: 3rem;
+        font-weight: 800;
+      }
+
+      .total p {
+        color: hsla(241, 100%, 89%, 60%);
+        font-size: 0.8rem;
+      }
+
+      .great {
+        border: var(--second-test-border);
+        /* background-color: brown; */
+        flex: 15%;
+        color: hsl(0, 0%, 100%);
+        font-family: 500;
+        font-size: 1.4rem;
+        text-align: center;
+        padding-top: 15px;
+      }
+
+      .comment {
+        border: var(--second-test-border);
+        /* background-color: cadetblue; */
+        flex: 25%;
+        color: hsl(241, 100%, 89%);
+        text-align: center;
+        font-size: 0.75rem;
+        padding: 10px 15px;
+      }
+
+      .rightcontent-container {
+        display: flex;
+        flex-flow: column nowrap;
+      }
+
+      .summary {
+        border: var(--second-test-border);
+        width: 100%;
+        flex: 10%;
+        color: hsl(224, 30%, 27%);
+      }
+
+      .performance-chart {
+        border: var(--second-test-border);
+        width: 100%;
+        flex: 65%;
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: space-around;
+      }
+
+      .reaction {
+        border: var(--third-test-border);
+        background-color: hsla(0, 100%, 67%, 5%);
+        height: var(--performance-height);
+        border-radius: var(--performance-radius);
+        color: hsl(0, 100%, 67%);
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: center;
+      }
+
+      .memory {
+        border: var(--third-test-border);
+        background-color: hsla(39, 100%, 56%, 5%);
+        height: var(--performance-height);
+        border-radius: var(--performance-radius);
+        color: hsl(39, 100%, 56%);
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: center;
+      }
+
+      .verbal {
+        border: var(--third-test-border);
+        background-color: hsla(166, 100%, 37%, 5%);
+        height: var(--performance-height);
+        border-radius: var(--performance-radius);
+        color: hsl(166, 100%, 37%);
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: center;
+      }
+
+      .visual {
+        border: var(--third-test-border);
+        background-color: hsla(234, 85%, 45%, 5%);
+        height: var(--performance-height);
+        border-radius: var(--performance-radius);
+        color: hsl(234, 85%, 45%);
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: center;
+      }
+
+      .icon img {
+        border: var(--second-test-border);
+        flex: 10%;
+        height: 0.9rem;
+        align-self: center;
+        padding: 0 0.6rem;
+      }
+
+      .title {
+        border: var(--second-test-border);
+        flex: 60%;
+        font-size: 0.8rem;
+      }
+
+      .performance-score {
+        border: var(--second-test-border);
+        flex: 30%;
+        font-size: 0.8rem;
+        color: hsl(224, 30%, 27%);
+      }
+
+      .continue {
+        border: var(--second-test-border);
+        width: 100%;
+        flex: 25%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .continue button {
+        width: 100%;
+        height: 2.5rem;
+        background-color: hsl(224, 30%, 27%);
+        color: hsl(0, 0%, 100%);
+        font-weight: 500;
+        border-radius: 30px;
+        border: none;
+      }
+
+      .continue button:hover {
+        background-image: linear-gradient(
+          to bottom,
+          hsl(252, 100%, 67%),
+          hsl(241, 81%, 54%)
+        );
+        cursor: pointer;
+      }
+
+      @media (max-width: 376px) {
+        .main-container {
+          height: 100vh;
+          flex-flow: column nowrap;
+        }
+
+        .left-container {
+          width: 100vw;
+          border-radius: 0 0 30px 30px;
+        }
+
+        .comment {
+          font-size: 1rem;
+        }
+
+        .right-container {
+          width: 100vw;
+        }
+
+        .rightcontent-container {
+          gap: 1rem;
+          margin-bottom: 2rem;
+        }
+
+        .performance-chart {
+          gap: 1rem;
+        }
+
+        .continue button {
+          height: 3rem;
+        }
+
+        .reaction {
+          height: var(--performance-height-media);
+        }
+
+        .memory {
+          height: var(--performance-height-media);
+        }
+
+        .verbal {
+          height: var(--performance-height-media);
+        }
+
+        .visual {
+          height: var(--performance-height-media);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="flex-container">
+      <div class="main-container">
+        <div class="left-container">
+          <div class="leftcontent-container">
+            <div class="result-title">
+              <h3>Your Result</h3>
+            </div>
+            <div class="score-container">
+              <div class="scorecontent-container">
+                <div class="score"><p>76</p></div>
+                <div class="total"><p>of 100</p></div>
+              </div>
+            </div>
+            <div class="great">
+              <h4>Great</h4>
+            </div>
+            <div class="comment">
+              <p>
+                You scored highter than 65% of the people who have taken these
+                tests.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="right-container">
+          <div class="rightcontent-container">
+            <div class="summary"><h3>Summary</h3></div>
+            <div class="performance-chart">
+              <div class="reaction">
+                <div class="icon">
+                  <img src="images/icon-reaction.svg" alt="reaction icon" />
+                </div>
+                <div class="title"><h4>Reaction</h4></div>
+                <div class="performance-score">
+                  <h4>
+                    80
+                    <span style="color: hsla(224, 30%, 27%, 40%)">/ 100</span>
+                  </h4>
+                </div>
+              </div>
+              <div class="memory">
+                <div class="icon">
+                  <img src="images/icon-memory.svg" alt="memory icon" />
+                </div>
+                <div class="title"><h4>Memory</h4></div>
+                <div class="performance-score">
+                  <h4>
+                    92
+                    <span style="color: hsla(224, 30%, 27%, 40%)">/ 100</span>
+                  </h4>
+                </div>
+              </div>
+              <div class="verbal">
+                <div class="icon">
+                  <img src="images/icon-verbal.svg" alt="verbal icon" />
+                </div>
+                <div class="title"><h4>Verbal</h4></div>
+                <div class="performance-score">
+                  <h4>
+                    61
+                    <span style="color: hsla(224, 30%, 27%, 40%)">/ 100</span>
+                  </h4>
+                </div>
+              </div>
+              <div class="visual">
+                <div class="icon">
+                  <img src="images/icon-visual.svg" alt="visual icon" />
+                </div>
+                <div class="title"><h4>Visual</h4></div>
+                <div class="performance-score">
+                  <h4>
+                    73
+                    <span style="color: hsla(224, 30%, 27%, 40%)">/ 100</span>
+                  </h4>
+                </div>
+              </div>
+            </div>
+            <div class="continue"><button>Continue</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
